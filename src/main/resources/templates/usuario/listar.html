@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Controle de Biblioteca</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Início</a></li>
+                <li><a href="/livros">Livros</a></li>
+                <li><a href="/usuarios">Usuários</a></li>
+                <li><a href="/emprestimos/ativos">Empréstimos Ativos</a></li>
+                <li><a href="/emprestimos/realizar">Realizar Empréstimo</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h2>Gerenciamento de Usuários</h2>
+        
+        <div class="acoes">
+            <a href="/usuarios/novo" class="botao">Adicionar Novo Usuário</a>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="usuario : ${usuarios}">
+                    <td th:text="${usuario.id}"></td>
+                    <td th:text="${usuario.nome}"></td>
+                    <td th:text="${usuario.email}"></td>
+                    <td th:text="${usuario.telefone}"></td>
+                    <td>
+                        <a th:href="@{/usuarios/editar/{id}(id=${usuario.id})}" class="botao-pequeno">Editar</a>
+                        <a th:href="@{/usuarios/excluir/{id}(id=${usuario.id})}" class="botao-pequeno perigo" onclick="return confirm('Tem certeza que deseja excluir este usuário?')">Excluir</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    
+    <footer>
+        <p>Sistema de Biblioteca</p>
+    </footer>
+</body>
+</html>

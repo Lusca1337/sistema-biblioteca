@@ -1,0 +1,299 @@
+/* ===== ESTILO SIMPLES E LIMPO ===== */
+/* Cores básicas e agradáveis */
+:root {
+    --azul: #4a6fa5;
+    --azul-claro: #6b8cbe;
+    --verde: #5cb85c;
+    --vermelho: #d9534f;
+    --cinza: #f5f5f5;
+    --cinza-escuro: #333;
+    --branco: #fff;
+}
+
+/* Estilo geral */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Cabeçalho simples */
+header {
+    background-color: var(--azul);
+    color: var(--branco);
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+/* Navegação */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0 0;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: var(--branco);
+    text-decoration: none;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+nav ul li a:hover {
+    background-color: var(--azul-claro);
+}
+
+/* Conteúdo principal */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Títulos */
+h2 {
+    color: var(--azul);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--azul-claro);
+    padding-bottom: 0.5rem;
+}
+
+/* Estatísticas */
+.estatisticas {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.estatistica {
+    background: var(--branco);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+    flex: 1;
+    min-width: 200px;
+}
+
+.estatistica h3 {
+    margin: 0 0 1rem 0;
+    color: var(--azul);
+    font-size: 1rem;
+}
+
+.estatistica p {
+    font-size: 2rem;
+    margin: 0;
+    color: var(--azul);
+    font-weight: 300;
+}
+
+/* Botões */
+.botao, .botao-form, .botao-pequeno {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    background-color: var(--azul);
+    color: var(--branco);
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.botao:hover, .botao-form:hover, .botao-pequeno:hover {
+    background-color: var(--azul-claro);
+}
+
+.botao-pequeno {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+}
+
+.botao-form.cancelar {
+    background-color: #6c757d;
+}
+
+.botao-form.cancelar:hover {
+    background-color: #5a6268;
+}
+
+/* Formulários */
+form {
+    background: var(--branco);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+.form-grupo {
+    margin-bottom: 1rem;
+}
+
+.form-grupo label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-grupo input, .form-grupo select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-grupo input:focus, .form-grupo select:focus {
+    outline: none;
+    border-color: var(--azul);
+}
+
+/* Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--branco);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: var(--azul);
+    color: var(--branco);
+    font-weight: 500;
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Estados */
+.disponivel, .devolvido {
+    color: var(--verde);
+    font-weight: 500;
+}
+
+.indisponivel, .ativo {
+    color: var(--vermelho);
+    font-weight: 500;
+}
+
+/* Alertas */
+.aviso-atraso, .aviso, .erro {
+    padding: 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+
+.aviso-atraso {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+}
+
+.aviso {
+    background-color: #d1ecf1;
+    border-left: 4px solid #17a2b8;
+}
+
+.erro {
+    background-color: #f8d7da;
+    border-left: 4px solid #dc3545;
+}
+
+/* Ações */
+.acoes {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.form-busca {
+    display: flex;
+}
+
+.form-busca input {
+    padding: 0.7rem;
+    border: 1px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    width: 250px;
+}
+
+.form-busca button {
+    padding: 0.7rem 1rem;
+    background-color: var(--azul);
+    color: var(--branco);
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--azul);
+    color: var(--branco);
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .estatisticas {
+        flex-direction: column;
+    }
+    
+    .estatistica {
+        min-width: 100%;
+    }
+    
+    .acoes {
+        flex-direction: column;
+    }
+    
+    .form-busca {
+        width: 100%;
+    }
+    
+    .form-busca input {
+        width: 100%;
+    }
+    
+    table {
+        font-size: 0.9rem;
+    }
+    
+    th, td {
+        padding: 0.7rem;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

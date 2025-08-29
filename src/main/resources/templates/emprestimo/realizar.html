@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realizar Empréstimo - Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Controle de Biblioteca</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Início</a></li>
+                <li><a href="/livros">Livros</a></li>
+                <li><a href="/usuarios">Usuários</a></li>
+                <li><a href="/emprestimos/ativos">Empréstimos Ativos</a></li>
+                <li><a href="/emprestimos/realizar">Realizar Empréstimo</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h2>Realizar Novo Empréstimo</h2>
+        
+        <div th:if="${livros.empty or usuarios.empty}" class="aviso">
+            <p th:if="${livros.empty}">Não há livros disponíveis para empréstimo. <a href="/livros/novo">Cadastre um livro primeiro</a>.</p>
+            <p th:if="${usuarios.empty}">Não há usuários cadastrados. <a href="/usuarios/novo">Cadastre um usuário primeiro</a>.</p>
+        </div>
+        
+        <form th:unless="${livros.empty or usuarios.empty}" th:action="@{/emprestimos/realizar}" method="post">
+            <div class="form-grupo">
+                <label for="livroId">Selecione o Livro:</label>
+                <select id="livroId" name="livroId" required>
+                    <option value="">-- Selecione um livro --</option>
+                    <option th:each="livro : ${livros}" th:value="${livro.id}" th:text="${livro.titulo + ' - ' + livro.autor}"></option>
+                </select>
+            </div>
+            
+            <div class="form-grupo">
+                <label for="usuarioId">Selecione o Usuário:</label>
+                <select id="usuarioId" name="usuarioId" required>
+                    <option value="">-- Selecione um usuário --</option>
+                    <option th:each="usuario : ${usuarios}" th:value="${usuario.id}" th:text="${usuario.nome + ' - ' + usuario.email}"></option>
+                </select>
+            </div>
+            
+            <div class="form-grupo">
+                <p><strong>Data do Empréstimo:</strong> <span th:text="${#temporals.format(#temporals.createToday(), 'dd/MM/yyyy')}"></span></p>
+                <p><strong>Data Prevista para Devolução:</strong> <span th:text="${#temporals.format(#temporals.createToday().plusDays(14), 'dd/MM/yyyy')}"></span></p>
+            </div>
+            
+            <button type="submit" class="botao-form">Realizar Empréstimo</button>
+            <a href="/emprestimos/ativos" class="botao-form cancelar">Cancelar</a>
+        </form>
+        
+        <div th:if="${param.erro}" class="erro">
+            <p>Erro ao realizar empréstimo. Verifique se o livro está disponível.</p>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Sistema de Biblioteca</p>
+    </footer>
+</body>
+</html>

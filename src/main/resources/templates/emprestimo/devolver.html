@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devolver Livro - Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Controle de Biblioteca</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Início</a></li>
+                <li><a href="/livros">Livros</a></li>
+                <li><a href="/usuarios">Usuários</a></li>
+                <li><a href="/emprestimos/ativos">Empréstimos Ativos</a></li>
+                <li><a href="/emprestimos/realizar">Realizar Empréstimo</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h2>Devolver Livro</h2>
+        
+        <div class="detalhes-emprestimo" th:if="${emprestimo}">
+            <h3>Detalhes do Empréstimo</h3>
+            <p><strong>Livro:</strong> <span th:text="${emprestimo.livro.titulo}"></span></p>
+            <p><strong>Usuário:</strong> <span th:text="${emprestimo.usuario.nome}"></span></p>
+            <p><strong>Data do Empréstimo:</strong> <span th:text="${#temporals.format(emprestimo.dataEmprestimo, 'dd/MM/yyyy')}"></span></p>
+            <p><strong>Data Prevista para Devolução:</strong> <span th:text="${#temporals.format(emprestimo.dataDevolucaoPrevista, 'dd/MM/yyyy')}"></span></p>
+            <p><strong>Data de Hoje:</strong> <span th:text="${#temporals.format(#temporals.createToday(), 'dd/MM/yyyy')}"></span></p>
+            
+            <div th:if="${#temporals.createToday().isAfter(emprestimo.dataDevolucaoPrevista)}" class="aviso-atraso">
+                <p><strong>ATRASO DETECTADO!</strong></p>
+                <p>Dias em atraso: <span th:text="${#temporals.daysBetween(emprestimo.dataDevolucaoPrevista, #temporals.createToday())}"></span></p>
+                <p>Multa estimada: R$ <span th:text="${#temporals.daysBetween(emprestimo.dataDevolucaoPrevista, #temporals.createToday()) * 2}"></span></p>
+            </div>
+            
+            <form th:action="@{/emprestimos/devolver/{id}(id=${emprestimo.id})}" method="post">
+                <button type="submit" class="botao-form">Confirmar Devolução</button>
+                <a href="/emprestimos/ativos" class="botao-form cancelar">Cancelar</a>
+            </form>
+        </div>
+        
+        <div th:unless="${emprestimo}" class="erro">
+            <p>Empréstimo não encontrado.</p>
+            <a href="/emprestimos/ativos" class="botao">Voltar para Empréstimos Ativos</a>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Sistema de Biblioteca</p>
+    </footer>
+</body>
+</html>

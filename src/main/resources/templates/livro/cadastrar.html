@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Livro - Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Controle de Biblioteca</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Início</a></li>
+                <li><a href="/livros">Livros</a></li>
+                <li><a href="/usuarios">Usuários</a></li>
+                <li><a href="/emprestimos/ativos">Empréstimos Ativos</a></li>
+                <li><a href="/emprestimos/realizar">Realizar Empréstimo</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h2>Cadastrar Novo Livro</h2>
+        
+        <form th:action="@{/livros}" th:object="${livro}" method="post">
+            <div class="form-grupo">
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" th:field="*{titulo}" required>
+            </div>
+            
+            <div class="form-grupo">
+                <label for="autor">Autor:</label>
+                <input type="text" id="autor" th:field="*{autor}" required>
+            </div>
+            
+            <div class="form-grupo">
+                <label for="isbn">ISBN:</label>
+                <input type="text" id="isbn" th:field="*{isbn}" required>
+            </div>
+            
+            <button type="submit" class="botao-form">Cadastrar Livro</button>
+            <a href="/livros" class="botao-form cancelar">Cancelar</a>
+        </form>
+    </main>
+    
+    <footer>
+        <p>Sistema de Biblioteca</p>
+    </footer>
+</body>
+</html>

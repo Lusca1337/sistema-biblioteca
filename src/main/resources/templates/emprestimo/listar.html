@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empréstimos - Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Controle de Biblioteca</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Início</a></li>
+                <li><a href="/livros">Livros</a></li>
+                <li><a href="/usuarios">Usuários</a></li>
+                <li><a href="/emprestimos/ativos">Empréstimos Ativos</a></li>
+                <li><a href="/emprestimos/realizar">Realizar Empréstimo</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <h2>Histórico de Empréstimos</h2>
+        
+        <div class="filtros">
+            <a href="/emprestimos/ativos" class="botao">Ver Apenas Empréstimos Ativos</a>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Livro</th>
+                    <th>Usuário</th>
+                    <th>Data Empréstimo</th>
+                    <th>Data Prevista Devolução</th>
+                    <th>Data Devolução Real</th>
+                    <th>Status</th>
+                    <th>Multa (R$)</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="emprestimo : ${emprestimos}">
+                    <td th:text="${emprestimo.id}"></td>
+                    <td th:text="${emprestimo.livro.titulo}"></td>
+                    <td th:text="${emprestimo.usuario.nome}"></td>
+                    <td th:text="${#temporals.format(emprestimo.dataEmprestimo, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${#temporals.format(emprestimo.dataDevolucaoPrevista, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${emprestimo.dataDevolucaoReal != null} ? ${#temporals.format(emprestimo.dataDevolucaoReal, 'dd/MM/yyyy')} : 'Não devolvido'"></td>
+                    <td>
+                        <span th:if="${emprestimo.devolvido}" class="devolvido">Devolvido</span>
+                        <span th:unless="${emprestimo.devolvido}" class="ativo">Ativo</span>
+                    </td>
+                    <td th:text="${emprestimo.multa}"></td>
+                    <td>
+                        <a th:if="${!emprestimo.devolvido}" th:href="@{/emprestimos/devolver/{id}(id=${emprestimo.id})}" class="botao-pequeno">Devolver</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div th:if="${emprestimos.empty}" class="sem-registros">
+            <p>Nenhum empréstimo encontrado.</p>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Sistema de Biblioteca</p>
+    </footer>
+</body>
+</html>
